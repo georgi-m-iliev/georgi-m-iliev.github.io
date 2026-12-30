@@ -1,0 +1,177 @@
+/* Paper layout: used by Ctrl+P and render.py. The website uses web.css. */
+
+@page {
+  size: A4;
+  margin: 10mm 12.7mm;
+}
+
+:root {
+  --entry-gap: 16px;
+  --section-gap: 26px;
+}
+
+.web-only {
+  display: none !important;
+}
+
+body {
+  background: #fff;
+  color: var(--text);
+  font: 400 12.8px/19.2px var(--sans);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.resume {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 197px;
+  gap: 48px;
+}
+
+strong,
+a {
+  color: var(--heading);
+  font-weight: 600;
+}
+
+a {
+  text-decoration: none;
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Header */
+
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 6px;
+}
+
+.photo {
+  flex: none;
+  width: 63px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+h1 {
+  color: var(--heading);
+  font: 800 32px/42px var(--mono);
+  letter-spacing: -0.06em;
+  margin-bottom: 9px;
+}
+
+.contact {
+  font-style: normal;
+  padding-top: 4px;
+}
+
+.contact a {
+  white-space: nowrap;
+  padding-bottom: 1px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 51px;
+  padding: 9px 2px 0;
+}
+
+/* Sections */
+
+.section {
+  margin-top: var(--section-gap);
+}
+
+h2 {
+  width: fit-content;
+  padding: 0 7px 0 8px;
+  background: var(--accent);
+  color: #fff;
+  font: 400 16px/32px var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  break-after: avoid;
+}
+
+.entry {
+  margin-top: var(--entry-gap);
+}
+
+.entry:first-child {
+  margin-top: 15px;
+}
+
+.entry h3 {
+  color: var(--heading);
+  font: 600 16px/24px var(--mono);
+  margin-bottom: 2px;
+}
+
+.entry h3 a {
+  font-weight: inherit;
+}
+
+.bullets {
+  list-style: none;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 12px;
+}
+
+.bullets li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 8px;
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+}
+
+.entry p + .bullets {
+  margin-top: 7px;
+}
+
+.role + .role {
+  margin-top: 7px;
+}
+
+/* Sidebar */
+
+.section-side h2 {
+  margin-bottom: 15px;
+}
+
+.group h3 {
+  color: var(--heading);
+  font: inherit;
+  font-weight: 600;
+}
+
+.tags {
+  list-style: none;
+  padding: 3px 0 0;
+}
+
+.tags li {
+  padding: 4px 0 3.6px;
+}
+
+.tags span {
+  display: inline-block;
+  padding: 0 4px;
+  background: var(--tag);
+  color: var(--heading);
+  font: 400 12.8px/17px var(--mono);
+}
+
+.entry,
+.group {
+  break-inside: avoid;
+}

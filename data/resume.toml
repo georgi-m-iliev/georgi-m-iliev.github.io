@@ -1,0 +1,167 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Everything shown on the resume lives in this file.
+#
+#   [[main]]     sections in the wide left column
+#   [[sidebar]]  sections in the narrow right column
+#
+# Sections and entries appear in the order they are written here. To add a new
+# section (e.g. Volunteering), copy a whole [[main]] block and change its title.
+# Every field except `title` is optional.
+#
+# On paper the order is the one in this file. The website is a single wide
+# column, sorted by `web_order` (sections without one go last).
+#
+# Bullets, notes and sidebar lines accept Markdown: **bold**, [text](https://…)
+# ─────────────────────────────────────────────────────────────────────────────
+
+name = "Georgi Iliev"
+headline = "Software Engineer @ PROS | CS & IoT Enthusiast"
+photo = "images/photo.jpg" # inside assets/ — remove this line for no photo
+
+# ── Contact ──────────────────────────────────────────────────────────────────
+
+# `arg` lets render.py replace the value in a PDF, e.g. --arg email="..."
+# `icon` puts a contact or link in the website header (see assets/icons/).
+# `text` is what everyone sees otherwise; without `text` the line is hidden.
+
+[[contact]]
+label = "Email"
+text = "contact@georgi-iliev.dev"
+url = "mailto:contact@georgi-iliev.dev"
+arg = "email"
+icon = "email"
+
+[[contact]]
+label = "Phone"
+arg = "phone"
+
+[[contact]]
+label = "Website"
+text = "georgi-iliev.dev"
+url = "https://georgi-iliev.dev/"
+
+[[links]]
+text = "Github"
+url = "https://github.com/georgi-m-iliev"
+icon = "github"
+
+[[links]]
+text = "LinkedIn"
+url = "https://www.linkedin.com/in/georgi-iliev-b449a0141"
+icon = "linkedin"
+
+# ── Left column ──────────────────────────────────────────────────────────────
+
+[[main]]
+title = "Experience"
+web_order = 1
+
+  [[main.entries]]
+  title = "PROS"
+  url = "https://www.linkedin.com/company/10620/"
+  location = "Sofia, Bulgaria"
+
+    # Several positions at one company, newest first. Each can have `bullets`.
+    [[main.entries.roles]]
+    title = "Software Engineer II"
+    period = "Dec 2026 - Present"
+
+    [[main.entries.roles]]
+    title = "Software Engineer I"
+    period = "Oct 2025 - Dec 2026"
+
+    [[main.entries.roles]]
+    title = "Product Development Intern"
+    period = "Jul 2025 - Sep 2025"
+
+[[main]]
+title = "Education"
+web_order = 3
+
+  [[main.entries]]
+  title = 'Sofia University "St. Kliment Ohridski"'
+  location = "Sofia, Bulgaria"
+  role = "Bachelor's Degree, Software Engineering"
+  period = "2022 - Present"
+  bullets = [
+    "Operating Systems (bash, C)",
+    "Modern Java Technologies",
+    "Introduction to Programming with Python",
+    "Internet of Things (IoT)",
+    "Data Structures and Algorithms (C++)",
+    "Object-oriented Programming (C++)"
+  ]
+
+  [[main.entries]]
+  title = 'High School of Mathematics & Natural Science "Geo Milev"'
+  location = "Stara Zagora, Bulgaria"
+  role = "High School Diploma"
+  period = "2017 - 2022"
+  note = "Specialization: Computer Science, IT, Mathematics"
+
+[[main]]
+title = "Personal projects"
+web_order = 4
+
+  [[main.entries]]
+  title = "LaundryMaster"
+  subtitle = "Resource Management System"
+  url = "https://github.com/georgi-m-iliev/LaundryMaster"
+  bullets = [
+    "Multi-role web platform for managing usage and cost of a washing machine",
+    "Deployed in a real-world environment and used actively by multiple users",
+    "Presented as a final project for Introduction to Programming with Python, received the highest possible grade",
+  ]
+
+  [[main.entries]]
+  title = "Spotify Clone"
+  url = "https://github.com/georgi-m-iliev/Spotify-MJT"
+  bullets = [
+    "Realtime implementation of streaming audio over a network, supporting both TCP and UDP",
+    "Includes a simple user management and authentication system, song search and playlist management",
+    "Part of the Modern Java Technologies course as a final project",
+  ]
+
+  [[main.entries]]
+  title = "CreativityCrop"
+  subtitle = "CMS for monetizing ideas"
+  url = "https://github.com/orgs/CreativityCrop/repositories"
+  bullets = [
+    "CMS for monetizing ideas in the form of text and other content.",
+    "Built using React.js and FastAPI (Python)",
+    "Developed for the National IT Olympiad 2022, received an excellent evaluation at the municipal round",
+  ]
+
+  [[main.entries]]
+  title = "Sorting Algorithm Visualizer"
+  url = "https://github.com/georgi-m-iliev/Cocktail-Shaker-Sort"
+  bullets = [
+    "Illustrates the cocktail sort algorithm, a high school programming class project",
+    "Similar to the sorting algorithm visualizing videos online",
+  ]
+
+# ── Right column ─────────────────────────────────────────────────────────────
+# A group can hold `tags` (highlighted chips), `lines` (plain text) or `bullets`.
+
+[[sidebar]]
+title = "Skills"
+web_order = 2
+
+  [[sidebar.groups]]
+  title = "Technical"
+  tags = ["Python", "Java", "C/C++", "SQL & Redis", "JavaScript & React"]
+
+  [[sidebar.groups]]
+  title = "Languages"
+  lines = ["Bulgarian: Mother tongue", "English: Proficient, C2 (EF SET)"]
+
+[[sidebar]]
+title = "Achievements"
+web_order = 5
+
+  [[sidebar.groups]]
+  bullets = [
+    "SAP's award at the FMI Codes Hackathon, 2024 edition - Code for connection",
+    "First place at Sensika's Hackathon Against Disinformation 2022",
+    "Third place in the ranking of the Introduction to programming with Python course",
+  ]
