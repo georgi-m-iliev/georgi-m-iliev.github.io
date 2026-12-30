@@ -1,0 +1,29 @@
+<article class="entry">
+  <h3>{{ if .url }}<a href="{{ .url }}" target="_blank">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}{{ with .subtitle }}, {{ . }}{{ end }}</h3>
+  {{- with .location }}
+  <p>{{ . }}</p>
+  {{- end }}
+  {{- with .role }}
+  <p><strong>{{ . }}</strong></p>
+  {{- end }}
+  {{- with .period }}
+  <p>{{ . }}</p>
+  {{- end }}
+  {{- with .note }}
+  <p>{{ . | markdownify }}</p>
+  {{- end }}
+  {{- partial "bullets.html" .bullets }}
+  {{- with .roles }}
+  <div class="roles">
+  {{- range . }}
+  <div class="role{{ if in .period "Present" }} role-current{{ end }}">
+    <p><strong>{{ .title }}</strong></p>
+    {{- with .period }}
+    <p>{{ . }}</p>
+    {{- end }}
+    {{- partial "bullets.html" .bullets }}
+  </div>
+  {{- end }}
+  </div>
+  {{- end }}
+</article>

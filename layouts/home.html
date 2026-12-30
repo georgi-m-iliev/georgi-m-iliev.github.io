@@ -1,0 +1,112 @@
+{{- $r := hugo.Data.resume -}}
+{{- /* Private values given to render.py with --arg; empty on the public site. */ -}}
+{{- $args := site.Params.args | default dict -}}
+{{- range $key, $_ := $args -}}
+  {{- if not (where $r.contact "arg" $key) -}}
+    {{- errorf "--arg %s: no [[contact]] in data/resume.toml has arg = %q" $key $key -}}
+  {{- end -}}
+{{- end -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.Title }}</title>
+  <meta name="description" content="{{ $r.name }} - {{ $r.headline }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  {{- range slice (dict "file" "base" "media" "all") (dict "file" "web" "media" "screen") (dict "file" "print" "media" "print") }}
+  {{- $media := .media }}
+  {{- with resources.Get (printf "css/%s.css" .file) | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" media="{{ $media }}">
+  {{- end }}
+  {{- end }}
+</head>
+<body>
+  <div class="resume">
+    <main class="column">
+      <header class="intro{{ if hugo.Data.contributions }} has-wall{{ end }}">
+        {{- with $r.photo }}
+        {{- with resources.Get . }}
+        <img class="photo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $r.name }}">
+        {{- else }}
+        {{- errorf "data/resume.toml: photo %q was not found in assets/" . }}
+        {{- end }}
+        {{- end }}
+        <div>
+          <h1>{{ $r.name }}</h1>
+          <p>{{ $r.headline }}</p>
+        </div>
+        <nav class="actions web-only" aria-label="Contact and profiles">
+          {{- range where (append $r.links $r.contact) "icon" "ne" nil }}
+          <a href="{{ .url }}" target="_blank">{{ partial "icon.html" .icon }}{{ .text }}</a>
+          {{- end }}
+        </nav>
+        {{- with hugo.Data.contributions }}
+        {{ partial "wall.html" . }}
+        {{- end }}
+      </header>
+      {{- range $r.main }}
+      <section class="section" style="--web-order: {{ .web_order | default 99 }}">
+        <h2>{{ .title }}</h2>
+        <div class="content">
+          {{- range .entries }}
+          {{ partial "entry.html" . }}
+          {{- end }}
+        </div>
+      </section>
+      {{- end }}
+    </main>
+
+    <aside class="column">
+      <address class="contact">
+        {{- range $r.contact }}
+        {{- $text := .text }}
+        {{- $url := .url }}
+        {{- with .arg }}
+        {{- with index $args . }}
+        {{- $text = . }}
+        {{- if hasPrefix $url "mailto:" }}{{ $url = printf "mailto:%s" . }}{{ end }}
+        {{- end }}
+        {{- end }}
+        {{- if $text }}
+        <div>{{ .label }}: {{ if $url }}<a href="{{ $url }}" target="_blank">{{ $text }}</a>{{ else }}<strong>{{ $text }}</strong>{{ end }}</div>
+        {{- end }}
+        {{- end }}
+        {{- with $r.links }}
+        <div class="links">
+          {{- range . }}
+          <a href="{{ .url }}">{{ .text }}</a>
+          {{- end }}
+        </div>
+        {{- end }}
+      </address>
+      {{- range $r.sidebar }}
+      <section class="section section-side" style="--web-order: {{ .web_order | default 99 }}">
+        <h2>{{ .title }}</h2>
+        <div class="content">
+        {{- range .groups }}
+        <div class="group">
+          {{- with .title }}
+          <h3>{{ . }}</h3>
+          {{- end }}
+          {{- with .tags }}
+          <ul class="tags">
+            {{- range . }}
+            <li><span>{{ . }}</span></li>
+            {{- end }}
+          </ul>
+          {{- end }}
+          {{- range .lines }}
+          <p>{{ . | markdownify }}</p>
+          {{- end }}
+          {{- partial "bullets.html" .bullets }}
+        </div>
+        {{- end }}
+        </div>
+      </section>
+      {{- end }}
+    </aside>
+  </div>
+</body>
+</html>

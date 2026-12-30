@@ -1,0 +1,7 @@
+{{- with . }}
+<ul class="bullets">
+  {{- range . }}
+  <li>{{ . | markdownify }}</li>
+  {{- end }}
+</ul>
+{{- end }}
