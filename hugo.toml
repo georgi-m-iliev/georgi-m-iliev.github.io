@@ -1,0 +1,8 @@
+baseURL = "https://georgi-m-iliev.github.io/"
+locale = "en"
+title = "Georgi Iliev - Resume"
+disableKinds = ["taxonomy", "term", "rss", "section"]
+
+# Keep quotes exactly as typed instead of turning them into curly ones.
+[markup.goldmark.extensions.typographer]
+disable = true
