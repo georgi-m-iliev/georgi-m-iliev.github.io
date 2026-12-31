@@ -25,7 +25,10 @@
 <body>
   <div class="resume">
     <main class="column">
-      <header class="intro{{ if hugo.Data.contributions }} has-wall{{ end }}">
+      <header class="intro">
+        {{- with hugo.Data.contributions }}
+        {{ partial "wall.html" . }}
+        {{- end }}
         {{- with $r.photo }}
         {{- with resources.Get . }}
         <img class="photo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $r.name }}">
@@ -42,9 +45,6 @@
           <a href="{{ .url }}" target="_blank">{{ partial "icon.html" .icon }}{{ .text }}</a>
           {{- end }}
         </nav>
-        {{- with hugo.Data.contributions }}
-        {{ partial "wall.html" . }}
-        {{- end }}
       </header>
       {{- range $r.main }}
       <section class="section" style="--web-order: {{ .web_order | default 99 }}">

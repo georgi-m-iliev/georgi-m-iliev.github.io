@@ -1,8 +1,9 @@
-{{- /* GitHub contribution calendar: one column per week, one row per weekday. */ -}}
+{{- /* GitHub contribution calendar behind the header: one column per week, one row
+       per weekday. Empty squares continue above and below it to fill the header. */ -}}
 {{- $levels := dict "NONE" 0 "FIRST_QUARTILE" 1 "SECOND_QUARTILE" 2 "THIRD_QUARTILE" 3 "FOURTH_QUARTILE" 4 -}}
-{{- $label := printf "%s contributions on GitHub in the last year" (lang.FormatNumber 0 .totalContributions) -}}
-<div class="wall-caption web-only">{{ $label }}</div>
-<svg class="wall web-only" viewBox="0 0 {{ sub (mul (len .weeks) 13) 3 }} 88" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="{{ $label }}">
+<svg class="wall web-only" viewBox="0 0 {{ sub (mul (len .weeks) 13) 3 }} 88" preserveAspectRatio="xMaxYMid" role="img" aria-label="GitHub contributions in the last year">
+  <pattern id="empty-days" width="13" height="13" patternUnits="userSpaceOnUse"><rect class="level-0" width="10" height="10" rx="2"/></pattern>
+  <rect y="-1300" width="100%" height="2600" fill="url(#empty-days)"/>
   {{- range $i, $week := .weeks }}
   <g style="--week: {{ $i }}">
     {{- range .contributionDays }}

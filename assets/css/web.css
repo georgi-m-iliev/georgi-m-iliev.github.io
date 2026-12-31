@@ -1,12 +1,13 @@
 /* Website layout. The paper version (Ctrl+P, render.py) is in print.css. */
 
 :root {
-  /* Commit wall, from no contributions to the busiest days. */
+  /* Commit wall, from no contributions to the busiest days. White text sits on
+     top, so even the brightest one has to stay dark enough to read it. */
   --level-0: #1d2f61;
-  --level-1: #2f4a8f;
-  --level-2: #4c6cbd;
-  --level-3: #7c9ae0;
-  --level-4: #b9cbf8;
+  --level-1: #2c3f7d;
+  --level-2: #3a539f;
+  --level-3: #4967bd;
+  --level-4: #5470c6;
   --rule: #d0d3dc;
   --content-width: 1240px;
   --gutter: clamp(24px, 5vw, 72px);
@@ -64,6 +65,8 @@ strong {
 
 .intro {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
@@ -73,24 +76,16 @@ strong {
   color: #fff;
 }
 
-/* The commit wall spans the header's bottom edge. Narrow screens show only the
-   most recent weeks, so that the squares stay readable. */
-.has-wall {
-  --wall-height: max(118px, 12.8vw);
-  padding-top: clamp(40px, 5.5vw, 80px);
-  padding-bottom: calc(var(--wall-height) + 28px);
-}
-
+/* The commit wall is the header's background. The minimum width keeps the squares
+   readable on narrow screens, which show only the most recent weeks. */
 .wall {
   position: absolute;
-  inset: auto 0 14px;
-  width: 100%;
-  height: var(--wall-height);
-}
-
-.wall-caption {
-  grid-column: 1 / -1;
-  font-size: 0.9375rem;
+  top: 0;
+  right: 0;
+  z-index: -1;
+  width: max(100%, 1240px);
+  height: 100%;
+  overflow: visible;
 }
 
 .wall g {
